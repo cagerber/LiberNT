@@ -109,7 +109,7 @@ SetTcbPrivilege(BOOL Enable, BOOL *WasEnabled)
         return FALSE;
     New.PrivilegeCount = 1;
     New.Privileges[0].Attributes = Enable ? SE_PRIVILEGE_ENABLED : 0;
-    Ret = LookupPrivilegeValueW(NULL, SE_TCB_NAME, &New.Privileges[0].Luid) &&
+    Ret = LookupPrivilegeValueA(NULL, SE_TCB_NAME, &New.Privileges[0].Luid) &&
           AdjustTokenPrivileges(Token, FALSE, &New, sizeof(Old), &Old, &Len) &&
           GetLastError() == ERROR_SUCCESS;
     if (WasEnabled)
