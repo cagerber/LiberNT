@@ -1053,7 +1053,7 @@ LsarEnumerateAccounts(
     TRACE("RequiredLength: %lu\n", RequiredLength);
 
     EnumBuffer.EntriesRead = EnumCount;
-    EnumBuffer.Information = MIDL_user_allocate(EnumCount * sizeof(LSAPR_ACCOUNT_INFORMATION));
+    EnumBuffer.Information = midl_user_allocate(EnumCount * sizeof(LSAPR_ACCOUNT_INFORMATION));
     if (EnumBuffer.Information == NULL)
     {
         Status = STATUS_INSUFFICIENT_RESOURCES;
@@ -1096,7 +1096,7 @@ LsarEnumerateAccounts(
                 TRACE("LsapRegQueryValue returned %08lX\n", Status);
                 if (NT_SUCCESS(Status))
                 {
-                    EnumBuffer.Information[i].Sid = MIDL_user_allocate(DataLength);
+                    EnumBuffer.Information[i].Sid = midl_user_allocate(DataLength);
                     if (EnumBuffer.Information[i].Sid == NULL)
                     {
                         LsapRegCloseKey(AccountKeyHandle);
@@ -2322,7 +2322,7 @@ LsarQuerySecret(
             goto done;
 
         /* Allocate a buffer for the current value */
-        CurrentValue = MIDL_user_allocate(CurrentValueLength);
+        CurrentValue = midl_user_allocate(CurrentValueLength);
         if (CurrentValue == NULL)
         {
             Status = STATUS_INSUFFICIENT_RESOURCES;
@@ -2338,7 +2338,7 @@ LsarQuerySecret(
             goto done;
 
         /* Allocate a buffer for the encrypted current value */
-        EncCurrentValue = MIDL_user_allocate(sizeof(LSAPR_CR_CIPHER_VALUE));
+        EncCurrentValue = midl_user_allocate(sizeof(LSAPR_CR_CIPHER_VALUE));
         if (EncCurrentValue == NULL)
         {
             Status = STATUS_INSUFFICIENT_RESOURCES;
@@ -2377,7 +2377,7 @@ LsarQuerySecret(
             goto done;
 
         /* Allocate a buffer for the old value */
-        OldValue = MIDL_user_allocate(OldValueLength);
+        OldValue = midl_user_allocate(OldValueLength);
         if (OldValue == NULL)
         {
             Status = STATUS_INSUFFICIENT_RESOURCES;
@@ -2393,7 +2393,7 @@ LsarQuerySecret(
             goto done;
 
         /* Allocate a buffer for the encrypted old value */
-        EncOldValue = MIDL_user_allocate(sizeof(LSAPR_CR_CIPHER_VALUE) + OldValueLength);
+        EncOldValue = midl_user_allocate(sizeof(LSAPR_CR_CIPHER_VALUE) + OldValueLength);
         if (EncOldValue == NULL)
         {
             Status = STATUS_INSUFFICIENT_RESOURCES;
@@ -2806,7 +2806,7 @@ LsarEnumerateAccountsWithUserRight(
                                       &Size);
                     if (Size != 0)
                     {
-                        EnumBuffer[EnumCount].Sid = MIDL_user_allocate(Size);
+                        EnumBuffer[EnumCount].Sid = midl_user_allocate(Size);
                         if (EnumBuffer[EnumCount].Sid != NULL)
                         {
                             Status = LsapRegQueryValue(AttributeKeyHandle,
@@ -2841,7 +2841,7 @@ LsarEnumerateAccountsWithUserRight(
 
     if (NT_SUCCESS(Status) && EnumCount != 0)
     {
-        ReturnBuffer = MIDL_user_allocate(EnumCount * sizeof(LSAPR_ACCOUNT_INFORMATION));
+        ReturnBuffer = midl_user_allocate(EnumCount * sizeof(LSAPR_ACCOUNT_INFORMATION));
         if (ReturnBuffer == NULL)
         {
             Status = STATUS_INSUFFICIENT_RESOURCES;
@@ -3705,7 +3705,7 @@ LsarRetrievePrivateData(
         goto done;
 
     /* Allocate a buffer for the current value */
-    CurrentValue = MIDL_user_allocate(CurrentValueLength);
+    CurrentValue = midl_user_allocate(CurrentValueLength);
     if (CurrentValue == NULL)
     {
         Status = STATUS_INSUFFICIENT_RESOURCES;
@@ -3721,7 +3721,7 @@ LsarRetrievePrivateData(
         goto done;
 
     /* Allocate a buffer for the encrypted current value */
-    EncCurrentValue = MIDL_user_allocate(sizeof(LSAPR_CR_CIPHER_VALUE) + CurrentValueLength);
+    EncCurrentValue = midl_user_allocate(sizeof(LSAPR_CR_CIPHER_VALUE) + CurrentValueLength);
     if (EncCurrentValue == NULL)
     {
         Status = STATUS_INSUFFICIENT_RESOURCES;
