@@ -386,6 +386,7 @@ set(COMPAT_RUNTIME_MODULES
     vulkan-1
     wbemdisp
     wbemprox
+    wbemsvc
     webservices
     wer
     wevtapi
